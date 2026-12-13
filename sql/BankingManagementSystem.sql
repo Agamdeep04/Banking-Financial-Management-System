@@ -1,3 +1,4 @@
+
 -- ============================================================
 -- Banking and Financial Management System
 -- MySQL schema script
@@ -19,9 +20,15 @@ CREATE TABLE IF NOT EXISTS Admins (
     registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- ------------------------------------------------------------
 -- Initial admin record
+-- IMPORTANT:
+-- Replace these placeholder credentials with your own
+-- credentials before using a fresh installation.
+-- Do not commit real passwords to a public repository.
+-- ------------------------------------------------------------
 INSERT INTO Admins (name, email, password_hash, admin_code)
-VALUES ('System Admin', 'admin@bank.com', 'admin123', 'ADMIN');
+VALUES ('System Admin', 'admin@bank.com', 'CHANGE_ME', 'ADMIN');
 
 -- ------------------------------------------------------------
 -- Customers table
@@ -46,7 +53,8 @@ CREATE TABLE IF NOT EXISTS BankAccounts (
     balance DECIMAL(19,4) DEFAULT 0.0000,
     account_type VARCHAR(20) NOT NULL,
     status VARCHAR(20) DEFAULT 'ACTIVE',
-    CONSTRAINT fk_account_customer FOREIGN KEY (customer_id) REFERENCES Customers(id)
+    CONSTRAINT fk_account_customer
+        FOREIGN KEY (customer_id) REFERENCES Customers(id)
 );
 
 -- ------------------------------------------------------------
@@ -59,7 +67,9 @@ CREATE TABLE IF NOT EXISTS Transactions (
     amount DECIMAL(19,4) NOT NULL,
     description VARCHAR(255),
     transaction_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_txn_account FOREIGN KEY (account_number) REFERENCES BankAccounts(account_number)
+    CONSTRAINT fk_txn_account
+        FOREIGN KEY (account_number)
+        REFERENCES BankAccounts(account_number)
 );
 
 -- ------------------------------------------------------------
@@ -72,7 +82,9 @@ CREATE TABLE IF NOT EXISTS FixedDeposits (
     interest_rate DECIMAL(5,2) NOT NULL,
     tenure_months INT NOT NULL,
     status VARCHAR(20) DEFAULT 'ACTIVE',
-    CONSTRAINT fk_fd_account FOREIGN KEY (account_number) REFERENCES BankAccounts(account_number)
+    CONSTRAINT fk_fd_account
+        FOREIGN KEY (account_number)
+        REFERENCES BankAccounts(account_number)
 );
 
 -- ------------------------------------------------------------
@@ -85,7 +97,9 @@ CREATE TABLE IF NOT EXISTS Loans (
     interest_rate DECIMAL(5,2) NOT NULL,
     tenure_months INT NOT NULL,
     status VARCHAR(20) DEFAULT 'ACTIVE',
-    CONSTRAINT fk_loan_account FOREIGN KEY (account_number) REFERENCES BankAccounts(account_number)
+    CONSTRAINT fk_loan_account
+        FOREIGN KEY (account_number)
+        REFERENCES BankAccounts(account_number)
 );
 
 -- ------------------------------------------------------------
@@ -97,24 +111,28 @@ CREATE TABLE IF NOT EXISTS LoanRepayments (
     repayment_amount DECIMAL(19,4) NOT NULL,
     repayment_date DATETIME DEFAULT CURRENT_TIMESTAMP,
     remaining_after DECIMAL(19,4) NOT NULL,
-    CONSTRAINT fk_repayment_loan FOREIGN KEY (loan_id) REFERENCES Loans(id)
+    CONSTRAINT fk_repayment_loan
+        FOREIGN KEY (loan_id) REFERENCES Loans(id)
 );
 
 -- ------------------------------------------------------------
 -- Sample data (optional - demonstrates working records)
 -- ------------------------------------------------------------
-INSERT INTO Customers (customer_code, name, email, phone, password_hash, registered_date)
+INSERT INTO Customers
+(customer_code, name, email, phone, password_hash, registered_date)
 VALUES
 ('C001', 'John Doe', 'john@example.com', '1234567890', 'demo-hash-1', NOW()),
 ('C002', 'Jane Smith', 'jane@example.com', '0987654321', 'demo-hash-2', NOW());
 
-INSERT INTO BankAccounts (account_number, customer_id, balance, account_type, status)
+INSERT INTO BankAccounts
+(account_number, customer_id, balance, account_type, status)
 VALUES
 ('ACC1001', 1, 5000.0000, 'SAVINGS', 'ACTIVE'),
 ('ACC1002', 1, 2000.0000, 'CURRENT', 'ACTIVE'),
 ('ACC1003', 2, 3000.0000, 'SAVINGS', 'ACTIVE');
 
-INSERT INTO Transactions (account_number, transaction_type, amount, description, transaction_date)
+INSERT INTO Transactions
+(account_number, transaction_type, amount, description, transaction_date)
 VALUES
 ('ACC1001', 'DEPOSIT', 5000.0000, 'Initial deposit', NOW()),
 ('ACC1002', 'DEPOSIT', 2000.0000, 'Initial deposit', NOW());
