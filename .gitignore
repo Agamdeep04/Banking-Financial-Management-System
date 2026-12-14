@@ -7,8 +7,18 @@ out/
 # VS Code settings
 .vscode/
 
-# Logs
+# Logs and temporary files
 *.log
-
-# Temporary files
 *.tmp
+
+# Local database configuration and credentials
+config/MySQLConfig.txt
+.env
+.env.*
+!.env.example
+
+# IDE and operating system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
